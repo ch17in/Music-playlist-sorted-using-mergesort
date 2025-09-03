@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Spotify-Style Song Filter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #121212;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background-color: #1e1e1e;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+      color: #1DB954;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    select {
+      padding: 10px;
+      width: 100%;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 10px;
+    }
+
+    button {
+      margin-top: 20px;
+      background-color: #1DB954;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #17a34a;
+    }
+
+    .table-container {
+      display: none;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 80%;
+      background-color: #1e1e1e;
+      color: white;
+      font-size: 16px;
+      transform: scale(0.67);
+      transform-origin: top center;
+    }
+
+    th, td {
+      border: 1px solid #444;
+      padding: 10px 20px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #1DB954;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎧 Spotify-Style Song Filter</h1>
+    <form id="filterForm">
+      <label for="genre">Genre:</label>
+      <select id="genre">
+        <option value="">Any</option>
+        <option value="Pop">Pop</option>
+        <option value="Rock">Rock</option>
+        <option value="Jazz">Jazz</option>
+        <option value="Electronic">Electronic</option>
+      </select>
+
+      <label for="year">Year (≥):</label>
+      <select id="year">
+        <option value="">Any</option>
+        <option value="2019">2019</option>
+        <option value="2020">2020</option>
+        <option value="2021">2021</option>
+        <option value="2022">2022</option>
+      </select>
+
+      <label for="duration">Duration (seconds >):</label>
+      <select id="duration">
+        <option value="">Any</option>
+        <option value="180">180</option>
+        <option value="200">200</option>
+        <option value="220">220</option>
+      </select>
+
+      <button type="submit">Apply Filter</button>
+    </form>
+  </div>
+
+  <div class="table-container" id="resultContainer">
+    <table id="resultTable">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Artist</th>
+          <th>Genre</th>
+          <th>Year</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const songData = [
+      { title: "Sunrise", artist: "Artist A", genre: "Pop", year: 2021, duration: 180 },
+      { title: "Moonlight", artist: "Artist B", genre: "Rock", year: 2020, duration: 240 },
+      { title: "Electric Feel", artist: "Artist C", genre: "Pop", year: 2022, duration: 210 },
+      { title: "Rain Dance", artist: "Artist D", genre: "Jazz", year: 2019, duration: 190 },
+      { title: "Firestone", artist: "Artist E", genre: "Electronic", year: 2021, duration: 230 }
+    ];
+
+    const form = document.getElementById("filterForm");
+    const resultContainer = document.getElementById("resultContainer");
+    const tableBody = document.querySelector("#resultTable tbody");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const selectedGenre = document.getElementById("genre").value;
+      const selectedYear = parseInt(document.getElementById("year").value);
+      const selectedDuration = parseInt(document.getElementById("duration").value);
+
+      const filteredSongs = songData.filter(song => {
+        return (!selectedGenre || song.genre === selectedGenre) &&
+               (!selectedYear || song.year >= selectedYear) &&
+               (!selectedDuration || song.duration > selectedDuration);
+      });
+
+      if (filteredSongs.length > 0) {
+        tableBody.innerHTML = "";
+        filteredSongs.forEach(song => {
+          const row = `<tr>
+            <td>${song.title}</td>
+            <td>${song.artist}</td>
+            <td>${song.genre}</td>
+            <td>${song.year}</td>
+            <td>${song.duration}</td>
+          </tr>`;
+          tableBody.innerHTML += row;
+        });
+        resultContainer.style.display = "flex";
+      } else {
+        tableBody.innerHTML = "<tr><td colspan='5'>No matching songs found</td></tr>";
+        resultContainer.style.display = "flex";
+      }
+    });
+  </script>
+</body>
+</html>
